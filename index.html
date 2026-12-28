@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Austin New Year's itinerary</title>
+<meta name="claude:search" content="An interactive four-day trip planner for Austin over New Year's, Dec 31 to Jan 3. Pick a day, swap each stop for another event, change flexible times, check stops off, add your own and see the cost add up. Illustrated skyline whose sky changes with each day. Also: travel itinerary, trip schedule, day planner.">
+<meta name="description" content="Four days in Austin, Dec 31 to Jan 3. Swap stops, set times and see the cost.">
+<meta property="og:title" content="Austin New Year's itinerary">
+<meta property="og:description" content="Four days in Austin, Dec 31 to Jan 3. Swap stops, set times and see the cost.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c2326);--ink:light-dark(#10282b,#eaf4f2);--soft:light-dark(#4b6265,#a9c2c1);--line:light-dark(#cfdcdb,#2b4a4d);--field:light-dark(#0b6469,#0f7177);--tint:light-dark(#e2f2ef,#14363a);--hot:light-dark(#b04a00,#ff9a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rokkitt,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:var(--hot);text-underline-offset:3px}p{margin:0}
+.w{max-width:1040px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 12px}
+button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#hero{position:relative;height:clamp(330px,46vw,440px);overflow:hidden;color:var(--on);background:var(--s1)}
+#hero svg{position:absolute;left:0;bottom:0;width:100%;height:68%;overflow:visible}@media(max-width:600px){#hero svg{height:60%}}
+#hero .w{position:relative;padding-top:clamp(20px,3.5vw,38px)}
+#hero h1{font-size:clamp(34px,5.4vw,52px);max-width:13ch}#hero p{margin-top:8px;font-weight:600;max-width:34ch}
+body{--s1:#0c2f4a;--s2:#1f7f8c;--on:#fff;--far:#1d5c70;--near:#0a2a38;--lake:#0d4a5a;--win:#ffd98a}
+body[data-day=fri]{--s1:#8fdcd6;--s2:#e9f7ea;--on:#0c2b2e;--far:#6fb3b4;--near:#1d6a70;--lake:#17a199;--win:#d8f3ee}
+body[data-day=sat]{--s1:#f3924a;--s2:#ffdca6;--on:#331503;--far:#c9693a;--near:#6e2c17;--lake:#a94a22;--win:#ffe0a3}
+body[data-day=sun]{--s1:#a9d6ee;--s2:#fdeccb;--on:#10283a;--far:#86aec0;--near:#3a6478;--lake:#4d93a8;--win:#fff3d2}
+.sc{display:none}body[data-day=thu] .sc.thu,body[data-day=fri] .sc.fri,body[data-day=sat] .sc.sat,body[data-day=sun] .sc.sun{display:block}
+.bst{transform-box:fill-box;transform-origin:center;animation:pop 3.6s ease-out infinite}
+@keyframes pop{0%{transform:scale(.1);opacity:0}25%{transform:scale(1);opacity:1}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1.1);opacity:0}}
+</style>
+<header id="hero">
+<svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--s1)"/><stop offset="1" stop-color="var(--s2)"/></linearGradient>
+<pattern id="wn" width="14" height="16" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="5" height="6" fill="var(--win)" opacity=".75"/></pattern></defs>
+<rect width="1200" height="440" fill="url(#sky)"/>
+<g class="sc thu" id="fw"></g>
+<g class="sc fri"><circle cx="905" cy="110" r="46" fill="#fff6c9"/></g>
+<g class="sc sat"><circle cx="820" cy="215" r="82" fill="#fff0c4"/></g>
+<g class="sc sun" fill="#fff" opacity=".9"><path d="M760 120q8-34 44-28 22-34 58-10 36-8 38 38z"/><path d="M1000 175q6-24 32-20 18-24 44-6 26-4 28 26z"/></g>
+<g fill="var(--far)"><path d="M0 345V262h70v-34h64v50h60v-70h52v62h74v75zM420 345v-95h56v-40h50v60h60v75zM690 345V235h48v50h62v-88h46v148zM920 345v-90h70v-42h54v62h70v-40h86v110z"/></g>
+<!-- Capitol dome -->
+<g fill="var(--near)"><path d="M330 345v-46h42v-22h12q2-40 34-46v-14h6v-18h4v18h6v14q32 6 34 46h12v22h42v46z"/></g>
+<!-- Frost tower, stepped tower, others -->
+<g fill="var(--near)"><path d="M560 345V176l14-10 8-40 16 26 16-26 8 40 14 10v169z"/><path d="M666 345V252h-6v-64h8v-56h50v-34h36v90h8v64h-8v93z"/><path d="M786 345V222h68v123zM880 345V168l46-22v199zM955 345V240h72v105zM150 345V232h58v113zM232 345V270h70v75zM1060 345V206h54v139z"/></g>
+<g fill="url(#wn)"><path d="M564 190h68v150h-68zM722 104h28v30h-28zM672 138h78v46h-78zM664 196h94v54h-94zM670 256h80v84h-80zM790 230h60v110h-60zM884 178h38v162h-38zM960 250h62v90h-62zM154 240h50v100h-50zM1064 214h46v126h-46z"/></g>
+<rect y="340" width="1200" height="100" fill="var(--lake)"/>
+<g stroke="var(--win)" stroke-width="3" stroke-linecap="round" opacity=".45"><path d="M560 372h80M665 388h70M875 370h60M160 380h54M1050 392h70M380 398h90M770 408h64M250 414h50"/></g>
+<!-- Congress Avenue bridge -->
+<path d="M0 334h1200v14h-14q-46 2-52 34h-14q-6-32-52-34h-26q-46 2-52 34h-14q-6-32-52-34h-26q-46 2-52 34h-14q-6-32-52-34h-26q-46 2-52 34h-14q-6-32-52-34h-26q-46 2-52 34h-14q-6-32-52-34h-26q-46 2-52 34h-14q-6-32-52-34h-26q-46 2-52 34h-14q-6-32-52-34H0z" fill="var(--near)"/>
+<g class="sc fri"><path d="M1130 440V250" stroke="#0c3c3f" stroke-width="6"/><path d="M1130 246l62 194h-124z" fill="#0d5b57"/><g fill="#ffe36b"><circle cx="1130" cy="244" r="9"/><circle cx="1118" cy="300" r="4"/><circle cx="1142" cy="318" r="4"/><circle cx="1108" cy="344" r="4"/><circle cx="1134" cy="362" r="4"/><circle cx="1158" cy="374" r="4"/><circle cx="1096" cy="392" r="4"/><circle cx="1122" cy="408" r="4"/><circle cx="1164" cy="416" r="4"/></g></g>
+</svg>
+<div class="w"><h1>Austin over New Year's</h1><p id="wx"></p></div>
+</header>
+
+<style>
+#days{background:var(--field);color:#fff;position:sticky;top:0;z-index:5}
+#days .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:6px}
+#days button{background:none;border:0;color:#fff;min-height:54px;line-height:1.2;padding:4px}
+#days button span{display:block;font-weight:500;font-size:14px}
+#days button[aria-pressed=true]{background:#fff;color:#0b4a4e}#days :focus-visible{outline-color:#fff}
+#sum{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:22px 14px}
+#sum h2{font-size:32px;flex:1 1 280px}
+.ppl{display:flex;align-items:center;gap:8px}.ppl button{width:44px;padding:0}.ppl b{min-width:1.5em;text-align:center}
+#money{font-weight:700;font-size:18px}#money small{display:block;font-weight:500;font-size:14px;color:var(--soft)}
+.s{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:6px 20px;padding:20px 0;border-top:1px solid var(--line)}
+.t{font:700 22px/1.2 Rokkitt,serif}.t small{display:block;font:500 14px/1.4 Figtree,sans-serif;color:var(--soft)}
+.s h3{font-size:25px}.s p{margin-top:4px;max-width:62ch}.s .at{color:var(--soft);margin-top:2px}
+.c{font-weight:700;text-align:right;max-width:130px}.c small{display:block;font-weight:500;color:var(--soft);font-size:14px}
+.act{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:6px}
+.act a,.act label{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.act select{flex:1 1 240px;max-width:400px;background:var(--tint);border-color:transparent;font-weight:600}
+.act input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--field)}
+.act .x{border:0;background:none;color:var(--soft);padding-inline:4px}
+.done h3{text-decoration:line-through}.done .t,.done h3,.done p{opacity:.55}
+.warn{grid-column:2/-1;color:var(--hot);font-weight:600}
+@media(max-width:600px){.s{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.t{grid-column:1}.c{grid-column:2;grid-row:1}.b{grid-column:1/-1}.act,.warn{grid-column:1/-1}.t small{display:inline;margin-left:8px}}
+#foot{display:flex;flex-wrap:wrap;gap:10px;padding-block:18px;border-top:1px solid var(--line)}
+#add{display:grid;grid-template-columns:minmax(0,1fr) 130px 110px auto;gap:10px;align-items:end;background:var(--tint);padding:16px;border-radius:12px;margin-bottom:36px}
+#add label{font-weight:600;font-size:15px}#add input{display:block;width:100%;margin-top:4px}
+#add button,#route{background:var(--field);color:#fff;border-color:transparent}
+#route{display:inline-flex;align-items:center;border-radius:8px;padding:8px 14px;font-weight:600;text-decoration:none;min-height:44px}
+@media(max-width:600px){#add{grid-template-columns:1fr 1fr}#add label:first-child,#add button{grid-column:1/-1}}
+</style>
+<nav id="days" aria-label="Day"><div class="w" id="tabs"></div></nav>
+<main class="w">
+<div id="sum"><h2 id="ttl"></h2>
+<div class="ppl"><span>People</span><button id="less" aria-label="One fewer person">−</button><b id="n">1</b><button id="more" aria-label="One more person">+</button></div>
+<div id="money" aria-live="polite"></div></div>
+<div id="list"></div>
+<div id="foot"><a id="route">Open day's route in Google Maps</a><button id="copy">Copy this day</button><button id="back">Reset this day</button></div>
+<form id="add"><label>Add your own stop<input id="a-name" maxlength="80" placeholder="Dinner with friends" required></label><label>Time<input id="a-time" type="time" value="18:00" required></label><label>Cost each<input id="a-cost" type="number" min="0" step="1" inputmode="numeric" placeholder="$"></label><button>Add stop</button></form>
+</main>
+
+<style>
+#know{background:var(--field);color:#fff;padding-block:36px 44px}#know .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px 48px}
+#know h2{font-size:30px;margin-bottom:10px}#know ul{margin:0;padding-left:20px}#know li{margin-bottom:8px}
+#know .fine{grid-column:1/-1;font-size:14px;max-width:80ch}
+#book{list-style:none;padding:0!important}#book label{display:flex;gap:12px;padding:4px 0;cursor:pointer}#book input{flex:none;width:22px;height:22px;min-height:0;accent-color:#ffb27a}#know :focus-visible{outline-color:#fff}
+</style>
+<section id="know"><div class="w">
+<div><h2>Sort these out first</h2><ul id="book"></ul></div>
+<div><h2>New Year's Eve logistics</h2><ul>
+<li>Auditorium Shores allows one clear bag up to 14×14×6 in, a small clutch and one folding chair.</li>
+<li>No blankets, coolers, outside alcohol, glass, pets or vaping.</li>
+<li>West Riverside closes at 9 a.m. and the South First Street Bridge at 8 p.m. Closures lift around 1:30 a.m.</li>
+<li>Buses and trains are free after 5 p.m. The last train leaves Downtown Station at 2:22 a.m.</li>
+<li>Friday has no rail and Sunday-level bus service.</li></ul></div>
+<p class="fine">Event details, prices and the forecast were checked on Dec 28, 2026. Prices are per person, some are resale and they move. "Allow" times and drive times are planning estimates. Totals use the lowest listed price, or the middle of a restaurant's range.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D={thu:['Thu','Dec 31','Thursday: roll in, then ring it in','High 72°, low 48°, no rain expected'],fri:['Fri','Jan 1','Friday: cold plunge, lights and the Rose Bowl','High 74°, low 61°, 15% chance of rain'],sat:['Sat','Jan 2','Saturday: art, trails and Longhorns','High 73°, low 64°, 15% chance of rain, gusts to 30 mph'],sun:['Sun','Jan 3','Sunday: market, museum, then home','High 73°, low 51°, 30% chance of light rain']};
+// o(start, minutes to allow, name, place, note, price each or null, price label, link, flexible time)
+const o=(t,d,n,at,p,c,l,u,f)=>({t,d,n,at,p,c,l,u,f});
+const H=(h,m=0)=>h*60+m,bonnell=(t,x)=>o(t,75,'Mount Bonnell','3800 Mount Bonnell Rd, Austin',x,0,'Free','',1);
+const soco=t=>o(t,90,'South Congress stroll','South Congress Ave, Austin','Shops, murals and the skyline view back up the avenue. Some shops keep holiday hours.',0,'Free','',1);
+const S=[
+['t1','thu',[o(H(10),210,'Drive down from Dallas','Downtown Austin','About 200 miles on I-35. Leave earlier if you can, because holiday traffic builds.',0,'Gas only','',1)]],
+['t2','thu',[o(H(14),75,"Terry Black's Barbecue",'1003 Barton Springs Rd, Austin','Counter-service brisket, walkable to Auditorium Shores. Confirm its New Year\'s Eve hours.',30,'$20 to $40','',1),o(H(14),60,'Brunch at Épicerie','Epicerie, Hancock Dr, Austin','New Year\'s specials until 3 p.m. Walk-ins are welcome.',null,'Menu prices','https://www.kxan.com/studio-512/celebrate-2027-with-new-years-brunch-at-epicerie/')]],
+['t3','thu',[o(H(15,15),75,'Lady Bird Lake trail','Lady Bird Lake Boardwalk, Austin','Walk the boardwalk side. The stretch at Auditorium Shores closes at 4:30 p.m.',0,'Free','',1),bonnell(H(16,45),'Last sunset of 2026, at about 5:40 p.m., from the city\'s best-known overlook.'),soco(H(15,30))]],
+['t4','thu',[
+o(H(18),390,"Austin's New Year",'Auditorium Shores, 900 W Riverside Dr, Austin','Food trucks for dinner, local bands from 6:20, Shakey Graves at 10:35 and fireworks at midnight. All ages.',0,'Free','https://www.austintexas.org/explore/season/austin-holiday/new-years-eve/'),
+o(H(20,30),240,'Spoon at ACL Live','310 W Willie Nelson Blvd, Austin','With Alejandro Escovedo and Jo Alice. No backpacks.',null,'Price on site','https://www.acllive.com/full-calendar'),
+o(H(19),150,'Kill Tony at Moody Center','2001 Robert Dedman Dr, Austin','Doors at 6. The comedy show may finish early enough to catch the fireworks.',73,'Resale from $73','https://moodycenteratx.com/event/kt2026/'),
+o(H(18),345,'Ghostland Observatory','The Far Out Lounge, 8504 S Congress Ave, Austin','Outdoor show with lasers, plus Holy Wave, Almost Heaven and Ewe.',31.25,'From $31.25','https://austinot.com/new-years-eve-parties-in-austin'),
+o(H(21),210,"Magoo at Antone's",'305 E 5th St, Austin','Doors at 8. All ages.',39,'Resale from $39','https://antonesnightclub.com/'),
+o(H(19),420,"Pete's Dueling Piano Bar",'421 E 6th St, Austin','Sing-alongs, party favors and a countdown.',30.87,'From $30.87','https://austinot.com/new-years-eve-parties-in-austin'),
+o(H(21),240,'Upstairs at Caroline','109 E 7th St, Austin','Rooftop DJs, lawn games and skyline views.',25,'$25','https://austinot.com/new-years-eve-parties-in-austin'),
+o(H(21),270,'NYElectric at the Fairmont','101 Red River St, Austin','Terrace party with a four-hour prepaid bar. 21+.',145.54,'From $145.54','https://austinot.com/new-years-eve-parties-in-austin')]],
+['f1','fri',[
+o(H(9,45),165,'Barton Springs Polar Bear Splash','Barton Springs Pool, 2131 William Barton Dr, Austin','Group jump around 10, free soup at noon by the South Gate. The water is 68 to 70 degrees. Bring a towel and dry clothes.',0,'Free','https://www.sosalliance.org/news/barton-springs-nyd-polar-bear-splash-rings-in-2027-with-soup-costumes-community'),
+o(H(10),120,'First Day Hike','McKinney Falls State Park, Austin','Dog-friendly group hike. A guided one leaves at 1 p.m. Day passes sell out.',6,'$6 entry','https://theaustinnewsletter.com/guides/new-years-eve-in-austin')]],
+['f2','fri',[
+o(H(12,45),75,'Brunch at Aba','Aba, South Congress, Austin','Mediterranean, open 10 a.m. to 10 p.m. today. Reserve ahead.',null,'Menu prices','https://www.lettuce.com/blog/new-years-day-in-austin/',1),
+o(H(12,45),75,'Brunch at Épicerie','Epicerie, Hancock Dr, Austin','Black-eyed peas and fried oysters, served 9 to 3.',null,'Menu prices','https://www.kxan.com/studio-512/celebrate-2027-with-new-years-brunch-at-epicerie/',1),
+o(H(12,45),75,"Pork chop lunch at Perry's","Perry's Steakhouse Downtown Austin",'Lunch special from 11 to 5, with black-eyed peas for luck.',24,'$24','https://do512.com/events/2027/1/1/make-it-a-lucky-2027-with-perry-s-tickets',1)]],
+['f3','fri',[o(H(14,30),120,'Austin Flea','Central Machine Works, 4824 E Cesar Chavez St, Austin','New Year\'s de-stash market in a beer hall, 11 a.m. to 5 p.m.',0,'Free to browse','https://onestowatch.com/live/austin-new-years-eve-weekend/',1),soco(H(14,30)),bonnell(H(14,45),'Short climb, big lake view.')]],
+['f4','fri',[o(H(18),45,'Zilker Holiday Tree','Zilker Holiday Tree, Austin','Last night it is lit, 6 to 10 p.m. Stand underneath and spin.',0,'Free','',1),o(H(17,30),60,'Longhorn Lights','2515 Speedway, Austin','UT campus light show, 5 to 10 p.m.',0,'Free','',1),o(H(17),120,'Peppermint in the Park','COTALAND, 9201 Circuit of the Americas Blvd, Austin','Lights and a Christmas market, 5 to 10 p.m. Add rides from $39.99.',19.99,'From $19.99','https://austinot.com/peppermint-parkway-christmas-lights-austin')]],
+['f5','fri',[
+o(H(19),225,'Rose Bowl watch party','Cabana Club, Austin','Texas vs. Wake Forest, a playoff quarterfinal. Texas Exes host this one, so get there early.',0,'Free entry','https://thelocalradar.com/austin/new-years-day-2027/'),
+o(H(19),225,"Rose Bowl at Buck's Backyard","Buck's Backyard, Buda, TX",'Texas vs. Wake Forest in an outdoor venue south of town.',0,'Free entry','https://thelocalradar.com/austin/new-years-day-2027/'),
+o(H(20),180,"Old 97's at Antone's",'305 E 5th St, Austin','With Buttercup. Doors at 7. 21+.',51,'Resale from $51','https://antonesnightclub.com/tm-event/old-97s/'),
+o(H(20),180,'Wolf Parade at Mohawk','912 Red River St, Austin','Indie rock on Red River.',15,'$15 listed','https://thelocalradar.com/austin/new-years-day-2027/'),
+o(H(20,30),120,'Colin Quinn at Comedy Mothership','320 E 6th St, Austin','Stand-up. There is a 6 p.m. show too.',40,'From $40','https://heyaustin.com/events/colin-quinn-4/'),
+o(H(20),120,'Jazz at the Elephant Room','315 Congress Ave, Austin','Basement jazz from 8 to midnight. Opens at 7.',null,'Cover varies','')]],
+['s1','sat',[o(H(10),75,'Breakfast at Magnolia Cafe','1920 S Congress Ave, Austin','Austin diner since 1979, open around the clock from Thursday to Sunday.',null,'Menu prices','',1)]],
+['s2','sat',[o(H(12),120,'Blanton Museum of Art','200 E Martin Luther King Jr Blvd, Austin','Haas Brothers show, plus Ellsworth Kelly\'s chapel-like building. Open until 8 p.m.',null,'Price on site','https://blantonmuseum.org/',1),o(H(12),120,'City-Wide Vintage Sale','Palmer Events Center, Austin','Dealers from all over, today and Sunday.',null,'Check admission','https://do512.com/events/2027/1/3',1),o(H(12),150,'Western Wonderland','Dripping Springs Ranch Park, 1042 Event Center Dr','Holiday fair west of town. Check today\'s hours.',0,'Free entry','https://austinot.com/top-events-in-austin-january-1-january-3-2027',1)]],
+['s3','sat',[o(H(14,30),90,'Barton Creek Greenbelt','Barton Creek Greenbelt, Austin','Limestone creek walk. Wear shoes with grip.',0,'Free','',1),soco(H(14,30)),bonnell(H(14,30),'Lake views. It will be gusty up top.')]],
+['s4','sat',[
+o(H(17),135,"Texas vs. Florida men's basketball",'Moody Center, 2001 Robert Dedman Dr, Austin','SEC game on campus. One listing says 6 p.m., so check your ticket.',88,'Resale from $88','https://www.ticketmaster.com/event/Z7r9jZ1AAZUAw'),
+o(H(17),90,'Four Seasons Ice Rodeo','98 San Jacinto Blvd, Austin','Lakeside skating downtown, 4 to 9 p.m.',40,'$40','https://austinot.com/top-events-in-austin-january-1-january-3-2027',1),
+o(H(18),90,'Colin Quinn at Comedy Mothership','320 E 6th St, Austin','Early stand-up show.',40,'$40 to $50','https://heyaustin.com/events/colin-quinn-4/'),
+o(H(19),150,'Texas Stars hockey','H-E-B Center, Cedar Park, TX','vs. Rockford IceHogs, about 25 minutes north. Also Sunday at 5.',null,'Price on site','https://onestowatch.com/live/austin-new-years-eve-weekend/')]],
+['s5','sat',[
+o(H(20),120,'The Peterson Brothers','The Continental Club, 1315 S Congress Ave, Austin','Blues and funk in a classic room. Eat on South Congress first.',null,'Price on site','https://do512.com/events/2027/01/2'),
+o(H(20),90,"Mozart's Festival of Lights",'3825 Lake Austin Blvd, Austin','Synchronized lights by the lake with coffee and dessert, 7 to 11 p.m.',7,'From $7','https://austinot.com/christmas-lights-austin',1),
+o(H(21),240,'Max Dean b2b Luke Dean','The Concourse Project, 8509 Burleson Rd, Austin','House music near the airport. 21+.',65,'$65 to $90','https://concourseproject.com/calendar/'),
+o(H(21),90,"Esther's Follies",'525 E 6th St, Austin','Satire, magic and sketch comedy. Also at 7.',null,'Price on site','https://onestowatch.com/live/austin-new-years-eve-weekend/'),
+o(H(21,30),90,'Mo Amer at Cap City','11506 Century Oaks Terrace, Austin','Late stand-up show at the Domain. Also at 7.',null,'Price on site','https://www.chucklefucker.com/')]],
+['u1','sun',[o(H(10),90,"Texas Farmers' Market",'Texas Farmers Market at Mueller, Austin','Breakfast from the stalls, 10 a.m. to 2 p.m.',null,'Pay as you go','https://do512.com/events/2027/1/3',1),o(H(10),90,'City-Wide Vintage Sale','Palmer Events Center, Austin','Last day, 8:30 a.m. to 5 p.m.',null,'Check admission','https://do512.com/events/2027/1/3',1)]],
+['u2','sun',[o(H(12),120,'Bullock Texas State History Museum','1800 Congress Ave, Austin','Free First Sunday, usually $22. The La Belle shipwreck is on the first floor. Closes at 5.',0,'Free today','https://onestowatch.com/live/austin-new-years-eve-weekend/',1),o(H(12),120,'Blanton Museum of Art','200 E Martin Luther King Jr Blvd, Austin','Open 10 to 5 on Sundays.',null,'Price on site','https://blantonmuseum.org/',1)]],
+['u3','sun',[o(H(14,15),75,"The Original Black's Barbecue",'3110 Guadalupe St, Austin','Late lunch between the museum and the bingo. Confirm Sunday hours.',null,'Menu prices','',1),o(H(14),120,"Texas vs. South Carolina women's basketball",'Moody Center, 2001 Robert Dedman Dr, Austin','Tips at 2 p.m.',182,'Resale from $182','https://www.ticketmaster.com/moody-center-atx-billets-austin/venue/476228')]],
+['u4','sun',[o(H(16),75,'Chicken bingo','The Little Longhorn Saloon, 5434 Burnet Rd, Austin','A hen on a numbered board picks the winner, 4 to 8 p.m. It is as silly as it sounds.',null,'Pay as you go','https://do512.com/events/2027/1/3'),bonnell(H(16),'One last view before the drive.')]],
+['u5','sun',[o(H(17,30),210,'Drive home to Dallas','Dallas, TX','Gets you back around 9 p.m.',0,'Gas only','',1)]]];
+const B=[['b1',"Somewhere to stay for three nights, if it isn't booked"],['b2','Texas vs. Florida tickets for Saturday'],['b3','New Year\'s Day brunch reservation'],['b4','Tickets for any ticketed show you swap in'],['b5','McKinney Falls day pass, if you pick the hike']];
+let day='thu',st={pick:{},off:{},done:{},time:{},book:{},add:[],n:1};
+const KEY='atx-nye-1';
+const fmt=m=>{m%=1440;const h=Math.floor(m/60),x=m%60;return (h%12||12)+(x?':'+String(x).padStart(2,'0'):'')+(h<12?' AM':' PM')};
+const dur=d=>{const h=Math.floor(d/60),m=d%60;return [h?h+' hr':'',m?m+' min':''].filter(Boolean).join(' ')};
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),mins=v=>{const [h,m]=v.split(':');return h*60+ +m};
+const usd=c=>'$'+(c%1?c.toFixed(2):c.toLocaleString());
+const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const stops=d=>[...S.filter(s=>s[1]===d&&!st.off[s[0]]).map(([id,,os])=>{const i=os[st.pick[id]]?st.pick[id]:0,x=os[i];return {...x,id,i,os,t:x.f&&st.time[id]!=null?st.time[id]:x.t}}),...st.add.filter(a=>a.day===d).map(a=>({...a,d:60,own:1,f:1}))].sort((a,b)=>a.t-b.t);
+function draw(){
+ document.body.dataset.day=day;const m=D[day],L=stops(day);
+ $('wx').textContent=m[0]+', '+m[1]+'. '+m[3]+'.';$('ttl').textContent=m[2];$('n').textContent=st.n;
+ $('tabs').innerHTML=Object.entries(D).map(([k,v])=>`<button data-d="${k}" id="tab-${k}" aria-pressed="${k===day}">${v[0]}<span>${v[1]}</span></button>`).join('');
+ const tot=l=>l.reduce((a,s)=>a+(s.c||0),0)*st.n,un=L.filter(s=>s.c==null).length;
+ $('money').innerHTML=`${usd(tot(L))} for the day<small>${un?`plus ${un} stop${un>1?'s':''} without a set price. `:''}Whole trip: ${usd(Object.keys(D).reduce((a,d)=>a+tot(stops(d)),0))}</small>`;
+ $('list').innerHTML=L.map((s,i)=>{const p=L[i-1],late=p&&p.t+p.d>s.t;return `<article class="s${st.done[s.id]?' done':''}"><div class="t">${fmt(s.t)}<small>allow ${dur(s.d)}</small></div><div class="b"><h3>${esc(s.n)}</h3>${s.at?`<p class="at">${esc(s.at)}</p>`:''}${s.p?`<p>${esc(s.p)}</p>`:''}</div><div class="c">${esc(s.own?(s.c==null?'No cost set':usd(s.c)):s.l)}</div>${late?`<p class="warn">Tight: ${esc(p.n)} may run until about ${fmt(p.t+p.d)}.</p>`:''}<div class="act">${s.os&&s.os.length>1?`<select id="sw-${s.id}" data-sw="${s.id}" aria-label="Swap ${esc(s.n)}">${s.os.map((q,j)=>`<option value="${j}"${j===s.i?' selected':''}>${j===s.i?'Swap: ':''}${esc(q.n)}, ${fmt(q.t)}, ${esc(q.l)}</option>`).join('')}</select>`:''}${s.f?`<label>Start <input id="tm-${s.id}" type="time" data-tm="${s.id}" value="${hhmm(s.t)}"></label>`:''}${s.own?'':`<a href="${map(s.at.includes(',')?s.at:s.at+', Austin')}" target="_blank" rel="noopener">Map</a>`}${s.u?`<a href="${s.u}" target="_blank" rel="noopener">Details</a>`:''}<label><input id="dn-${s.id}" type="checkbox" data-dn="${s.id}"${st.done[s.id]?' checked':''}>Done</label><button class="x" data-x="${s.id}" aria-label="Remove ${esc(s.n)}">Remove</button></div></article>`}).join('')||'<p style="padding:24px 0">Nothing planned. Add a stop below, or reset the day.</p>';
+ const pts=L.filter(s=>s.at).map(s=>s.at);
+ $('route').hidden=pts.length<2;if(pts.length>1)$('route').href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(pts[0])+'&destination='+encodeURIComponent(pts[pts.length-1])+(pts.length>2?'&waypoints='+encodeURIComponent(pts.slice(1,-1).join('|')):'');
+ $('book').innerHTML=B.map(b=>`<li><label><input type="checkbox" id="${b[0]}" data-b="${b[0]}"${st.book[b[0]]?' checked':''}><span>${esc(b[1])}</span></label></li>`).join('');
+}
+const up=()=>{const f=document.activeElement&&document.activeElement.id;save();draw();if(f&&$(f))$(f).focus({preventScroll:true})};
+const go=d=>{if(D[d]){day=d;up()}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.d){go(b.dataset.d);history.replaceState(null,'','#'+day);const y=$('hero').offsetHeight;if(scrollY>y)scrollTo(0,y)}
+ if(b.dataset.x){const id=b.dataset.x;if(st.add.some(a=>a.id===id))st.add=st.add.filter(a=>a.id!==id);else st.off[id]=1;up()}});
+document.addEventListener('change',e=>{const d=e.target.dataset,v=e.target.value;
+ if(d.sw){st.pick[d.sw]=+v;delete st.time[d.sw];delete st.done[d.sw]}
+ else if(d.tm){if(!v)return;const a=st.add.find(a=>a.id===d.tm);if(a)a.t=mins(v);else st.time[d.tm]=mins(v)}
+ else if(d.dn)st.done[d.dn]=e.target.checked;else if(d.b)st.book[d.b]=e.target.checked;else return;up()});
+$('less').onclick=()=>{st.n=Math.max(1,st.n-1);up()};$('more').onclick=()=>{st.n=Math.min(20,st.n+1);up()};
+$('back').onclick=()=>{for(const s of S)if(s[1]===day)for(const k of['pick','off','done','time'])delete st[k][s[0]];st.add=st.add.filter(a=>a.day!==day);up()};
+$('add').onsubmit=e=>{e.preventDefault();const n=$('a-name').value.trim();if(!n)return;const c=$('a-cost').value;st.add.push({id:'m'+Date.now(),day,n,t:mins($('a-time').value),c:c===''?null:+c});$('a-name').value=$('a-cost').value='';up()};
+$('copy').onclick=async()=>{const x=D[day][0]+', '+D[day][1]+'\n'+stops(day).map(s=>fmt(s.t)+'  '+s.n+(s.at?' ('+s.at+')':'')).join('\n');let ok=1;try{await navigator.clipboard.writeText(x)}catch(e){ok=0}$('copy').textContent=ok?'Copied':"Couldn't copy";setTimeout(()=>$('copy').textContent='Copy this day',1800)};
+addEventListener('hashchange',()=>go(location.hash.slice(1)||'thu'));
+$('fw').innerHTML=[[740,60,62,'#ffd98a',0],[900,80,56,'#ff8f6b',1.1],[1040,150,46,'#9ff0e4',2.1],[800,-20,40,'#fff',1.7]].map(([x,y,r,c,d])=>`<g class="bst" style="animation-delay:${d}s" stroke="${c}" stroke-width="3" stroke-linecap="round">${Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,q=i%2?r:r*.72;return `<path d="M${x+Math.cos(a)*r*.25} ${y+Math.sin(a)*r*.25}L${x+Math.cos(a)*q} ${y+Math.sin(a)*q}"/>`}).join('')}</g>`).join('');
+const start=d=>{let s=d&&d.st;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s)st={...st,...s};const h=location.hash.slice(1);day=D[h]?h:(d&&D[d.day]?d.day:'thu');
+ if(d&&d.f)for(const k in d.f)$(k).value=d.f[k];draw()};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({st,day,f:{'a-name':$('a-name').value,'a-time':$('a-time').value,'a-cost':$('a-cost').value}}));
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+}
+</script>
+</body></html>
